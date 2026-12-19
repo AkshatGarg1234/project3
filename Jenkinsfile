@@ -3,7 +3,7 @@ pipeline{
 	stages{
 		stage('fetch code'){
 			steps{
-				git branch:'main' url:'https://github.com/AkshatGarg1234/project3.git'
+				git branch:'main',url:'https://github.com/AkshatGarg1234/project3.git'
 			}
 		}
 		stage("Build Docker Image"){
@@ -27,7 +27,7 @@ pipeline{
 		}
 		stage("Update Image"){
 			steps{
-			   sh 'kubectl set image deployment proj3 httpd=akshat471/project3:${BUILD_NUMBER}'
+			   sh 'kubectl set image deployment proj3 nginx=akshat471/project3:${BUILD_NUMBER}'
 			}
 		}
 	}
